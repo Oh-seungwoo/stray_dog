@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>입양안내 | 한국유기동물복지협회 함께걷개</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/adopt.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">W</span>
+        함께걷개
+      </a>
+      <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      <nav id="navMenu" class="nav-menu" aria-label="주요 메뉴">
+        <a href="index.html">홈</a>
+        <a href="about.html">센터소개</a>
+        <a href="adopt.html" class="active">입양안내</a>
+        <a href="location.html">오시는 길</a>
+        <a href="contact.html">입양·후원 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <div class="container">
+        <div class="adopt-top-banner">
+          <div class="adopt-badge-img">
+            <img src="images/dog_tilt.png" alt="고개를 갸우뚱하며 바라보는 강아지 일러스트" />
+          </div>
+          <div>
+            <h1>가족을 기다리는 아이들</h1>
+            <p>국가동물보호정보시스템 실시간 데이터를 바탕으로 보호 중인 입양 대기 강아지들을 안내합니다.</p>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-group">
+            <button type="button" class="filter-chip active" data-filter="all">전체 보기</button>
+            <button type="button" class="filter-chip" data-filter="small">소형견 (7kg 이하)</button>
+            <button type="button" class="filter-chip" data-filter="medium">중형견 (7~15kg)</button>
+            <button type="button" class="filter-chip" data-filter="large">대형견 (15kg 초과)</button>
+          </div>
+          <a href="contact.html" class="btn btn-dark">입양 상담 신청</a>
+        </div>
+
+        <p class="api-status-bar" id="apiStatus">데이터를 불러오는 중입니다...</p>
+
+        <div class="dog-grid" id="dogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fur-edge" style="background-color: var(--bg-ivory);" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path fill="#7A3B10" d="M0,38 Q12,18 24,36 Q38,24 50,40 Q65,14 82,34 Q96,22 112,38 Q128,16 144,35 Q160,24 176,40 Q192,15 208,34 Q224,22 240,38 Q256,14 272,36 Q288,24 304,39 Q320,16 336,34 Q352,22 368,38 Q384,15 400,35 Q416,25 432,40 Q448,14 464,34 Q480,22 496,38 Q512,16 528,36 Q544,24 560,39 Q576,15 592,34 Q608,22 624,38 Q640,14 656,35 Q672,24 688,40 Q704,16 720,34 Q736,22 752,38 Q768,15 784,36 Q800,24 816,39 Q832,14 848,34 Q864,22 880,38 Q896,16 912,35 Q928,24 944,40 Q960,15 976,34 Q992,22 1008,38 Q1024,14 1040,36 Q1056,24 1072,39 Q1088,16 1104,34 Q1120,22 1136,38 Q1152,15 1168,35 Q1184,24 1200,40 Q1216,14 1232,34 Q1248,22 1264,38 Q1280,16 1296,36 Q1312,24 1328,39 Q1344,15 1360,34 Q1376,22 1392,38 Q1408,18 1424,35 Q1434,26 1440,34 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h2>한국유기동물복지협회 | 함께걷개</h2>
+          <p>경기도 파주시 광탄면 혜음로 345</p>
+        </div>
+        <div class="footer-contact">
+          <p><strong>연락처</strong>: TEL : 031) 941-6355 | FAX : 031) 941-6353</p>
+          <p><strong>이메일</strong>: contact@withdogs.org</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 한국유기동물복지협회 · 함께걷개. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/adopt.js"></script>
+</body>
+</html>
