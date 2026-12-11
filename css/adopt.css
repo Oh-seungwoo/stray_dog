@@ -1,0 +1,178 @@
+/* ================= 3. 입양안내 (국가동물보호정보시스템 실시간 연동 섹션) ================= */
+.adopt-section {
+  padding-top: 12px;
+}
+
+.adopt-header-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.adopt-illust-badge {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 3px solid var(--primary-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.adopt-illust-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.adopt-header-row h2 {
+  font-size: 1.95rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+.adopt-header-row p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin-top: 4px;
+  word-break: keep-all;
+}
+
+.filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--white);
+  border: 1px solid var(--border-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.filter-chip.active,
+.filter-chip:hover {
+  background-color: var(--dark-ink);
+  color: var(--white);
+  border-color: var(--dark-ink);
+}
+
+.api-status-bar {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-brown);
+  margin-bottom: 18px;
+}
+
+/* 모바일 1열 -> 태블릿 2열 -> PC 4열 */
+.dog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.dog-card {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.dog-card:hover {
+  transform: translateY(-5px);
+}
+
+.dog-img-wrap {
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+  background-color: #EAE4D3;
+}
+
+.dog-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dog-size-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--primary-yellow);
+  color: var(--dark-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.dog-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.dog-body h3 {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.dog-meta-line {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.dog-link {
+  align-self: flex-start;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--dark-ink);
+  border-bottom: 2px solid var(--primary-yellow);
+  padding-bottom: 2px;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .dog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .adopt-header-row h2 {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dog-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

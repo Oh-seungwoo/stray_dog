@@ -1,0 +1,311 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  --primary-yellow: #FFCD00;
+  --primary-yellow-hover: #EAB900;
+  --bg-ivory: #F6F1E3;
+  --white: #FFFFFF;
+  --dark-ink: #1A1A1A;
+  --text-muted: #59564E;
+  --accent-brown: #8B4513;
+  --footer-brown: #7A3B10;
+  --border-soft: #E5DFD0;
+  --naver-green: #03C75A;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 6px 18px rgba(26, 26, 26, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--dark-ink);
+  background-color: var(--bg-ivory);
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ================= 상단 고정 5단 탭 메뉴 및 모바일 ☰ 버튼 ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--primary-yellow);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid var(--dark-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.menu-toggle-btn {
+  display: none;
+  background: none;
+  border: 2px solid var(--dark-ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--dark-ink);
+  cursor: pointer;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.nav-menu a {
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2.5px;
+  background-color: var(--dark-ink);
+  transition: width 0.2s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+/* ================= 공통 버튼 및 섹션 타이틀 ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  font-family: inherit;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-dark {
+  background-color: var(--dark-ink);
+  color: var(--white);
+}
+
+.btn-dark:hover:not(:disabled) {
+  background-color: #333333;
+}
+
+.btn-yellow {
+  background-color: var(--primary-yellow);
+  color: var(--dark-ink);
+}
+
+.btn-yellow:hover {
+  background-color: var(--primary-yellow-hover);
+}
+
+.btn-naver {
+  background-color: var(--naver-green);
+  color: var(--white);
+  padding: 10px 20px;
+  font-size: 0.88rem;
+}
+
+.btn-naver:hover {
+  background-color: #02b351;
+}
+
+.page-section {
+  padding: 56px 0 72px;
+}
+
+.page-header-box {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.page-header-box h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  letter-spacing: -0.025em;
+}
+
+.page-header-box p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  word-break: keep-all;
+}
+
+/* ================= 강아지 털 경계선 & 푸터 ================= */
+.fur-edge {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  display: block;
+  margin-top: -1px;
+  margin-bottom: -1px;
+}
+
+.fur-edge svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+.site-footer {
+  background-color: var(--footer-brown);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 40px 0 32px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer-brand h2 {
+  color: var(--primary-yellow);
+  font-size: 1.35rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+}
+
+/* ================= 모바일 ☰ 메뉴 반응형 ================= */
+@media (max-width: 768px) {
+  .menu-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background-color: var(--primary-yellow);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px 24px 18px;
+    border-bottom: 2px solid rgba(26, 26, 26, 0.12);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu a {
+    width: 100%;
+    padding: 12px 4px;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+  }
+
+  .nav-menu a:last-child {
+    border-bottom: none;
+  }
+
+  .fur-edge svg {
+    height: 28px;
+  }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>입양·후원 문의 | 한국유기동물복지협회 함께걷개</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">W</span>
+        함께걷개
+      </a>
+      <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      <nav id="navMenu" class="nav-menu" aria-label="주요 메뉴">
+        <a href="index.html">홈</a>
+        <a href="about.html">센터소개</a>
+        <a href="adopt.html">입양안내</a>
+        <a href="location.html">오시는 길</a>
+        <a href="contact.html" class="active">입양·후원 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <div class="container">
+        <div class="page-header-box">
+          <div class="contact-header-illust">
+            <img src="images/dog_butterfly.png" alt="나비를 바라보며 꼬리를 흔드는 강아지 일러스트" />
+          </div>
+          <h1>책임 입양 및 후원 문의</h1>
+          <p>한국유기동물복지협회는 안락사 없는 보호 환경과 책임 입양 문화를 만들어갑니다.</p>
+        </div>
+
+        <div class="support-contact-grid">
+          <aside class="support-guide-card">
+            <div>
+              <span class="support-badge">후원 및 참여 안내</span>
+              <h2>작은 손길이 모여<br>아이들의 내일을 지킵니다</h2>
+              <p>보내주신 후원금과 물품은 구조견의 치료, 중성화 수술, 사료 급여 및 보호소 환경 개선에 투명하게 사용됩니다.</p>
+            </div>
+
+            <div class="support-type-list">
+              <div class="support-type-item">
+                <strong>정기 후원 · 일시 후원</strong>
+                <span>매월 일정 금액 또는 원하시는 금액으로 구조견의 의료비와 양육비를 지원합니다.</span>
+              </div>
+              <div class="support-type-item">
+                <strong>물품 후원 · 봉사 참여</strong>
+                <span>사료, 배변패드, 담요 등 필수 물품 기부 및 주말 보호소 견사 정리·산책 봉사에 참여할 수 있습니다.</span>
+              </div>
+              <div class="support-type-item">
+                <strong>사전 방문 예약 안내</strong>
+                <span>보호 중인 아이들의 스트레스 방지를 위해 모든 방문과 입양 상담은 사전 예약 후 진행됩니다.</span>
+              </div>
+            </div>
+
+            <div class="assoc-direct-box">
+              <p>한국유기동물복지협회</p>
+              <small>경기도 파주시 광탄면 혜음로 345</small>
+              <small>TEL : 031) 941-6355 | FAX : 031) 941-6353</small>
+              <a href="https://www.animalwa.org" target="_blank" rel="noopener noreferrer" class="btn btn-yellow" style="margin-top: 8px; width: 100%;">
+                협회 공식 홈페이지 바로가기
+              </a>
+            </div>
+          </aside>
+
+          <div class="contact-card">
+            <h2 class="contact-card-title">상담 및 후원 신청서</h2>
+            <form id="contactForm">
+              <div class="check-panel">
+                <h3>책임 입양 사전 확인 (필수)</h3>
+                <label class="check-label">
+                  <input type="checkbox" required />
+                  <span>함께 거주하는 모든 가족 구성원이 반려견 입양에 동의했습니다.</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" required />
+                  <span>반려견의 평균 수명(15년 이상) 동안 지속적인 돌봄과 의료비 부담이 가능합니다.</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" required />
+                  <span>중성화 수술, 내장형 동물등록 및 입양 후 사후 공유에 동의합니다.</span>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="userName">이름</label>
+                  <input type="text" id="userName" class="form-input" placeholder="성함을 입력해 주세요" required />
+                </div>
+                <div class="form-field">
+                  <label for="userPhone">연락처 또는 이메일</label>
+                  <input type="text" id="userPhone" class="form-input" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="inquiryType">문의 유형</label>
+                <select id="inquiryType" class="form-input">
+                  <option value="입양 상담">책임 입양 상담 신청</option>
+                  <option value="임시보호">임시보호 신청</option>
+                  <option value="정기/일시 후원">정기 · 일시 후원 및 물품 기부 문의</option>
+                  <option value="방문 및 봉사">보호소 방문 및 산책 봉사 예약</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="userMessage">문의 내용</label>
+                <textarea id="userMessage" class="form-input" placeholder="관심 있는 아이의 공고번호·품종, 거주 환경, 방문 희망 일정 또는 후원 관련 문의 내용을 적어주십시오." required></textarea>
+              </div>
+
+              <button type="submit" id="submitBtn" class="btn btn-dark" style="width: 100%; padding: 15px;">문의 접수하기</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fur-edge" style="background-color: var(--bg-ivory);" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path fill="#7A3B10" d="M0,38 Q12,18 24,36 Q38,24 50,40 Q65,14 82,34 Q96,22 112,38 Q128,16 144,35 Q160,24 176,40 Q192,15 208,34 Q224,22 240,38 Q256,14 272,36 Q288,24 304,39 Q320,16 336,34 Q352,22 368,38 Q384,15 400,35 Q416,25 432,40 Q448,14 464,34 Q480,22 496,38 Q512,16 528,36 Q544,24 560,39 Q576,15 592,34 Q608,22 624,38 Q640,14 656,35 Q672,24 688,40 Q704,16 720,34 Q736,22 752,38 Q768,15 784,36 Q800,24 816,39 Q832,14 848,34 Q864,22 880,38 Q896,16 912,35 Q928,24 944,40 Q960,15 976,34 Q992,22 1008,38 Q1024,14 1040,36 Q1056,24 1072,39 Q1088,16 1104,34 Q1120,22 1136,38 Q1152,15 1168,35 Q1184,24 1200,40 Q1216,14 1232,34 Q1248,22 1264,38 Q1280,16 1296,36 Q1312,24 1328,39 Q1344,15 1360,34 Q1376,22 1392,38 Q1408,18 1424,35 Q1434,26 1440,34 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h2>한국유기동물복지협회 | 함께걷개</h2>
+          <p>경기도 파주시 광탄면 혜음로 345</p>
+        </div>
+        <div class="footer-contact">
+          <p><strong>연락처</strong>: TEL : 031) 941-6355 | FAX : 031) 941-6353</p>
+          <p><strong>이메일</strong>: contact@withdogs.org</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 한국유기동물복지협회 · 함께걷개. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
