@@ -438,7 +438,7 @@
         font-size: 0.9rem;
       }
 
-      /* ================= 3. 입양안내 (실시간 API 연동 영역) ================= */
+      /* ================= 3. 입양안내 (실시간 API 연동 섹션) ================= */
       .adopt-header-row {
         display: flex;
         align-items: center;
@@ -508,8 +508,9 @@
       }
 
       .api-status-bar {
-        font-size: 0.85rem;
-        color: var(--text-muted);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--accent-brown);
         margin-bottom: 18px;
       }
 
@@ -589,7 +590,7 @@
         cursor: pointer;
       }
 
-      /* ================= 4. 오시는길 (흰색 배경) ================= */
+      /* ================= 4. 오시는길 ================= */
       .section-title-center {
         text-align: center;
         margin-bottom: 40px;
@@ -654,7 +655,7 @@
         margin-top: 2px;
       }
 
-      /* ================= 5. 문의 (아이보리 배경 + 책임 입양 체크리스트) ================= */
+      /* ================= 5. 문의 (책임 입양 체크리스트 포함) ================= */
       .contact-card {
         max-width: 760px;
         margin: 0 auto;
@@ -1303,55 +1304,35 @@
       });
 
       // ================= 3. 국가동물보호정보시스템 실시간 API 연동 =================
-      // 배포한 Google Apps Script 웹 앱 URL을 아래에 입력하십시오.
-      const PROXY_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+      // 배포 완료 창에서 복사한 웹 앱 URL(https://script.google.com/macros/s/.../exec)을 아래에 입력하십시오.
+      const PROXY_URL =
+        "https://script.google.com/macros/s/본인의_배포_ID/exec";
 
       const dogGrid = document.getElementById("dogGrid");
       const apiStatus = document.getElementById("apiStatus");
       const filterChips = document.querySelectorAll(".filter-chip");
       let allDogsData = [];
 
-      // 웹 앱 URL 미입력 시 화면 확인용 기본 샘플 데이터
       const FALLBACK_DOGS = [
         {
           desertionNo: "SAMPLE-001",
-          kindCd: "[개] 믹스견",
+          kindFullNm: "[개] 믹스견",
           careNm: "대구 보호소 (샘플)",
           sexCd: "M",
           age: "2024(년생)",
           weight: "4.8(Kg)",
-          popfile:
+          popfile1:
             "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=600&q=80",
         },
         {
           desertionNo: "SAMPLE-002",
-          kindCd: "[개] 진도 믹스",
+          kindFullNm: "[개] 진도 믹스",
           careNm: "대구 보호소 (샘플)",
           sexCd: "F",
           age: "2023(년생)",
           weight: "11.0(Kg)",
-          popfile:
+          popfile1:
             "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80",
-        },
-        {
-          desertionNo: "SAMPLE-003",
-          kindCd: "[개] 리트리버 믹스",
-          careNm: "대구 보호소 (샘플)",
-          sexCd: "M",
-          age: "2025(년생)",
-          weight: "22.0(Kg)",
-          popfile:
-            "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
-        },
-        {
-          desertionNo: "SAMPLE-004",
-          kindCd: "[개] 말티즈 믹스",
-          careNm: "대구 보호소 (샘플)",
-          sexCd: "F",
-          age: "2022(년생)",
-          weight: "5.2(Kg)",
-          popfile:
-            "https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=600&q=80",
         },
       ];
 
@@ -1369,12 +1350,11 @@
         return "성별미상";
       }
 
-      // 카드의 '입양 문의하기' 클릭 시 문의 폼 자동 입력
-      window.selectDogForInquiry = function (desertionNo, breed, careNm) {
+      window.selectDogForInquiry = function (noticeNo, breed, careNm) {
         const msgBox = document.getElementById("userMessage");
         const typeSelect = document.getElementById("inquiryType");
         typeSelect.value = "입양 상담";
-        msgBox.value = `[입양 문의 대상]\n- 공고번호: ${desertionNo}\n- 품종: ${breed}\n- 보호소: ${careNm}\n\n방문 희망 일정 및 문의 내용:\n`;
+        msgBox.value = `[입양 문의 대상]\n- 공고번호: ${noticeNo}\n- 품종: ${breed}\n- 보호소: ${careNm}\n\n방문 희망 일정 및 문의 내용:\n`;
         document
           .getElementById("contact")
           .scrollIntoView({ behavior: "smooth" });
@@ -1398,13 +1378,13 @@
         dogGrid.innerHTML = filtered
           .map((dog) => {
             const sizeInfo = classifySize(dog.weight);
-            const breed = (dog.kindCd || "믹스견").replace("[개] ", "");
+            const rawBreed = dog.kindFullNm || dog.kindNm || "믹스견";
+            const breed = rawBreed.replace("[개] ", "");
             const careNm = dog.careNm || "보호소 정보 없음";
-            const noticeNo = dog.desertionNo || "번호 미상";
-            const imgUrl = (dog.popfile || "").replace(
-              /^http:\/\//i,
-              "https://",
-            );
+            const noticeNo = dog.noticeNo || dog.desertionNo || "번호 미상";
+            const specialMark = dog.specialMark ? ` · ${dog.specialMark}` : "";
+            const rawImg = dog.popfile1 || dog.popfile || "";
+            const imgUrl = rawImg.replace(/^http:\/\//i, "https://");
 
             return `
           <article class="dog-card" data-size="${sizeInfo.code}">
@@ -1416,7 +1396,7 @@
               <h3>${breed}</h3>
               <p class="dog-meta-line">
                 ${careNm}<br>
-                ${formatSex(dog.sexCd)} · ${dog.age || "나이 미상"} · ${dog.weight || "체중 미상"}
+                ${formatSex(dog.sexCd)} · ${dog.age || "나이 미상"} · ${dog.weight || "체중 미상"}${specialMark}
               </p>
               <a class="dog-link" onclick="selectDogForInquiry('${noticeNo}', '${breed}', '${careNm}')">입양 문의하기</a>
             </div>
@@ -1427,11 +1407,10 @@
       }
 
       async function loadAdoptableDogs() {
-        // 웹 앱 URL이 아직 설정되지 않았으면 샘플 데이터 표시
         if (!PROXY_URL || PROXY_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL") {
           allDogsData = FALLBACK_DOGS;
           apiStatus.textContent =
-            "현재 샘플 데이터가 표시 중입니다. Code.gs 배포 URL을 입력하면 실시간 데이터가 연동됩니다.";
+            "현재 샘플 데이터가 표시 중입니다. PROXY_URL에 웹 앱 주소를 입력하면 실시간 데이터가 연동됩니다.";
           renderDogs("all");
           return;
         }
